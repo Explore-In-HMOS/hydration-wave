@@ -4,8 +4,8 @@ import { UIContext } from '@kit.ArkUI';
 @Component
 export struct HydrationWave {
   @State currentMl: number = 0;
-  @State dailyGoal: number = 2000;
-  @State dropScale: number = 1.0;
+  dailyGoal: number = 2000;
+  dropScale: number = 1.0;
   @State showCelebration: boolean = false;
   private ui!: UIContext;
 

@@ -2,89 +2,82 @@
 
 # HydrationWave
 
-A fun, visual and interactive daily hydration tracker designed for HarmonyOS wearable devices.
+A fun, visual, and interactive daily hydration tracker designed for HarmonyOS wearable devices.
 
 Instead of a boring water counter, HydrationWave turns your daily hydration into a game-like experience.
 Tap the growing water drop, fill the progress ring, and celebrate when you complete your daily goal.
 
+# Preview
 
-| Feature        | Description                        |
-|--------------|--------------------------------|
-| Interactive Water Drop         | Each tap adds water and grows the drop briefly with animation.             |
-| Progress Ring     | Shows hydration progress (0 → 100%).        |
-| Daily Goal Tracking        | Default 2000 ml goal, fully state-driven.              |
-| Celebration Mode  | When you reach the goal, sparkly text appears.   |
-| Lightweight Design     | Optimized for small round watch screens.                |
----
+<p align="center">
+  <img src="screenshots/output_1.png" alt="Main Screen" width="24%" />
+  <img src="screenshots/output_2.png" alt="Growing Drop" width="24%" />
+  <img src="screenshots/output_3.png" alt="Goal Celebration" width="24%" />
+</p>
 
-### Preview
-<div>
-  <img src="screenshots/output_1.png" width="25%">
-  <img src="screenshots/output_2.png" width="25%">
-  <img src="screenshots/output_3.png" width="25%">
-</div>
-
----
-
-### Use Cases
-- Minimal & touch-friendly hydration tracker for watches
-
+# Use Cases
+- Minimal and touch-friendly hydration tracker for watches
 - Gamified drinking habit formation
-
 - Visual drop growth animation per sip
-
 - Circular progress ring synced with daily goal
-
 - Celebration animation when target is reached
+- No phone needed — fully standalone HarmonyOS wearable experience
 
-- No phone needed — fully standalone wearOS experience
-
----
-
-### Tech Stack
+# Tech Stack
 
 **Language**
 - ArkTS
 
 **SDK / Tools**
-- HarmonyOS SDK (API 18+ recommended)
-- DevEco Studio 5.x
+- HarmonyOS SDK (Wearable, API 12+)
+- DevEco Studio 5.x/6.x
 
 **Libraries / Kits**
-- UIAbility / ArkUI
+- Stage model: UIAbility
+- ArkUI (Declarative)
 
----
+# Directory Structure
 
-### Directory Structure
-|--- entryability
-| |--- EntryAbility.ets # app launcher ability
+```text
+entry/
+  src/main/ets/
+    entryability/
+      EntryAbility.ets     # app launcher ability
+    pages/
+      HydrationWave.ets    # main app screen
+  src/main/resources/      # strings, media, etc.
+  app.json5                # app/module configuration
+hvigor/                    # build scripts (if present)
+```
 
-|--- entrybackupability
-| |--- EntryBackupAbility.ets # optional backup ability
+# Constraints and Restrictions
 
-|--- pages
-| |--- HydrationWave.ets # main app screen
+- Platform scope
+  - Designed for HarmonyOS wearable devices (round screens). Rectangular or very low‑resolution screens may require layout tweaks.
+- Minimum API level
+  - Wearable API 12+ is recommended. Earlier APIs may lack certain ArkUI features or performance optimizations.
+- Performance and battery
+  - Animations are lightweight but still consume power. Long‑running background tasks are intentionally avoided.
+- Data model limitations
+  - Single‑day tracking focused. The sample does not include historical charts or multi‑day analytics by default.
+- Offline behavior
+  - Fully offline; no network required. Sync to phone/cloud is not included in the sample.
+- Storage
+  - Local, lightweight state only (e.g., preferences). Large datasets and databases are out of scope.
+- Localization (i18n)
+  - Sample UI text is in English. For production, replace hard‑coded strings with resource references and add localized strings.
+- Permissions and syscap
+  - Basic UI functions require no special runtime permissions. If you add haptics/sound or advanced features, declare the corresponding syscaps/permissions in app/module config files.
+- Accessibility
+  - Color contrast and font scaling should be validated on target devices. Voice guidance is not included in the sample.
+- Form factor variations
+  - Layout and touch targets are optimized for small, round wearables; verify on different sizes to avoid clipping or overlap.
 
----
 
-### App Flow
-Home Screen
-↓
-Tap Drop → Add Water
-↓
-Progress Ring Updates
-↓
-Goal Achieved → Celebration Animation
+## Supported Devices
+- Huawei Watch series (HarmonyOS wearable)
+- Recommended: HarmonyOS 5.1.0+ (Wearable, API 12+)
 
-
----
-
-### Supported Device
-- Huawei Watch (HarmonyOS wearable series)
-- Recommended: HarmonyOS 5.1.0 / API 18+
-
----
-
-### License
-MindMaze is distributed under the terms of the MIT License.
+# License (MIT)
+HydrationWave is distributed under the terms of the MIT License.  
 See the [LICENSE](LICENSE) file for more information.
