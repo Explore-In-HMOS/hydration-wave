@@ -9,7 +9,7 @@ Tap the growing water drop, fill the progress ring, and celebrate when you compl
 
 # Preview
 
-<p align="center">
+<p>
   <img src="screenshots/output_1.png" alt="Main Screen" width="24%" />
   <img src="screenshots/output_2.png" alt="Growing Drop" width="24%" />
   <img src="screenshots/output_3.png" alt="Goal Celebration" width="24%" />
@@ -80,4 +80,5 @@ hvigor/                    # build scripts (if present)
 
 # License (MIT)
 HydrationWave is distributed under the terms of the MIT License.  
+
 See the [LICENSE](LICENSE) file for more information.
